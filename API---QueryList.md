@@ -153,11 +153,13 @@ Searches for all elements that match the specified expression.
 
 Set crawl rule
 
+```php
 $rules = [
    'rule_name1' => ['selector','HTML attribute | text | html','Tag filter list','callback'],
    'rule_name2' => ['selector','HTML attribute | text | html','Tag filter list','callback'],
    // ...
  ]
+```
 
 * Visibility: **public**
 
@@ -247,9 +249,9 @@ Get crawl results
 
 ### encoding
 
-     QL\QueryList::encoding()
+     QL\QueryList::encoding(string $outputEncoding,string $inputEncoding = null)
 
-
+Encoding of html to solve the problem of distortion.
 
 
 
@@ -260,39 +262,49 @@ Get crawl results
 
 ### get
 
-     QL\QueryList::get()
+     QL\QueryList::get($url,$args = null,$otherArgs = [])
 
-
+Http get.see [GuzzleHttp](http://docs.guzzlephp.org/en/stable/request-options.html)
 
 
 
 * Visibility: **public**
 
-
+#### Arguments
+* $url **string**
+* $args **array|string** url params
+* $otherArgs **array** GuzzleHttp options
 
 
 ### post
 
      QL\QueryList::post()
 
-
+Http post.see [GuzzleHttp](http://docs.guzzlephp.org/en/stable/request-options.html)
 
 
 
 * Visibility: **public**
+
+#### Arguments
+* $url **string**
+* $args **array** post data
+* $otherArgs **array** GuzzleHttp options
 
 
 
 
 ### use
 
-     QL\QueryList::use()
+     QL\QueryList::use($plugins,…$opt)
 
-
+Install the plugin.
 
 
 
 * Visibility: **public**
 
-
+#### Arguments
+* $plugins **string|array**  Plug-in class name, or it can be an array of plug-in class names
+* …$opt **mixed** Multiple parameters that come with the plug-in.
 
