@@ -81,7 +81,7 @@ Bind a custom method to the QueryList object
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $name **string** - &lt;p&gt;Invoking the name&lt;/p&gt;
 * $provide **Closure** - &lt;p&gt;Called method&lt;/p&gt;
 
@@ -111,7 +111,7 @@ Bind a custom method to the QueryList object
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $html **mixed**
 * $charset **null**
 
@@ -126,7 +126,7 @@ Set html,see `setHtml()`.
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $html **mixed**
 * $charset **null**
 
@@ -142,7 +142,7 @@ Searches for all elements that match the specified expression.
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $selector **mixed** - A string containing a selector expression to match elements against.
 
 
@@ -164,7 +164,7 @@ $rules = [
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $rules **array**
 
 
@@ -180,7 +180,7 @@ Set the slice area for crawl list
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $selector **mixed**
 
 
@@ -209,7 +209,7 @@ Execute the query rule
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $callback **Closure|null**
 
 
@@ -227,7 +227,7 @@ Get crawl results
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $callback **Closure|null**
 
 
@@ -243,7 +243,7 @@ Get crawl results
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $data **Illuminate\Support\Collection**
 
 
@@ -270,7 +270,7 @@ Http get.see [GuzzleHttp](http://docs.guzzlephp.org/en/stable/request-options.ht
 
 * Visibility: **public**
 
-#### Arguments
+##### Arguments
 * $url **string**
 * $args **array|string** url params
 * $otherArgs **array** GuzzleHttp options
@@ -286,7 +286,7 @@ Http post.see [GuzzleHttp](http://docs.guzzlephp.org/en/stable/request-options.h
 
 * Visibility: **public**
 
-#### Arguments
+##### Arguments
 * $url **string**
 * $args **array** post data
 * $otherArgs **array** GuzzleHttp options
@@ -304,7 +304,7 @@ Install the plugin.
 
 * Visibility: **public**
 
-#### Arguments
+##### Arguments
 * $plugins **string|array**  Plug-in class name, or it can be an array of plug-in class names
 * …$opt **mixed** Multiple parameters that come with the plug-in.
 
