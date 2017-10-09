@@ -1,3 +1,17 @@
+Table of Contents
+=================
+
+   * [QL\Config](#qlconfig)
+      * [Methods](#methods)
+         * [getInstance](#getinstance)
+         * [use](#use)
+               * [Arguments](#arguments)
+               * [Examples](#examples)
+         * [bind](#bind)
+               * [Arguments](#arguments-1)
+               * [Examples](#examples-1)
+
+
 QL\Config
 ===============
 
