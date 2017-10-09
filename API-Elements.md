@@ -7,7 +7,7 @@ Table of Contents
    * [QL\Domements](#qldomelements)
                * [Examples](#examples)
       * [Properties](#properties)
-         * [[HTML Attributes]](#html-attributes)
+         * [HTML Attributes]
       * [Methods](#methods)
          * [__construct](#__construct)
                * [Arguments](#arguments)
