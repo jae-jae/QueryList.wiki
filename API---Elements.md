@@ -12,6 +12,32 @@ Class Elements
 * Class name: Elements
 * Namespace: QL\Dom
 
+##### Examples
+
+Traversing:
+```php
+$queryList = QL\QueryList::get('https://github.com');
+
+$queryList->find('a')->attr('href', 'newVal')->removeClass('className')->html('newHtml')->...
+
+$queryList->find('div > p')->add('div > ul')->filter(':has(a)')->find('p:first')->nextAll()->andSelf()->...
+
+$queryList->find('div.old')->replaceWith( $ql->find('div.new')->clone() )->appendTo('.trash')->prepend('Deleted')->...
+```
+GitHub login form:
+```php
+$form = QueryList::get('https://github.com/login')->find('form');
+
+$form->find('input[name=login]')->val('github user');
+$form->find('input[name=password]')->val('github password');
+
+$data = $form->serialize();
+print_r($data);
+
+$data = $form->serializeArray();
+print_r($data);
+```
+
 Properties
 -------
 ### [HTML Attributes]
