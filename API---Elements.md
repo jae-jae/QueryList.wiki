@@ -1,3 +1,6 @@
+
+**Based on phpQuery，see**: [phpQuery Wiki](https://code.google.com/archive/p/phpquery/)
+
 QL\Dom\Elements
 ===============
 
@@ -9,7 +12,26 @@ Class Elements
 * Class name: Elements
 * Namespace: QL\Dom
 
-see:[phpQuery Wiki](https://code.google.com/archive/p/phpquery/)
+Properties
+-------
+### [HTML Attributes]
+```php
+//Gets the link address of the first image
+$queryList->find('img')->src;
+//equivalence
+$queryList->find('img:eq(0)')->src;
+//equivalence
+$queryList->find('img')->eq(0)->src;
+
+//Gets the abc attribute of the first image
+$queryList->find('img')->abc;
+//Gets the alt attribute of the second image
+$queryList->find('img')->eq(1)->alt;
+//equivalence
+$queryList->find('img:eq(1)')->alt;
+```
+
+
 
 Methods
 -------
@@ -26,7 +48,7 @@ Elements constructor.
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $elements **mixed**
 
 
@@ -41,9 +63,16 @@ Iterating elements
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $callback **mixed**
 
+##### Examples
+```php
+$data = $queryList->find('img')->map(function($item){
+    return $item->alt;
+});
+print_r($data->all());
+```
 
 
 ### attrs
@@ -57,10 +86,15 @@ Gets the attributes of all the elements
 * Visibility: **public**
 
 
-#### Arguments
+##### Arguments
 * $attr **mixed** - &lt;p&gt;HTML attribute name&lt;/p&gt;
 
-
+##### Examples
+```php
+// Get all the picture links
+$data = $queryList->find('img')->attrs('src');
+print_r($data->all());
+```
 
 ### texts
 
@@ -85,7 +119,11 @@ Gets the html of all the elements
 
 * Visibility: **public**
 
-
+##### Examples
+```php
+$data = $queryList->find('#one')->append('<div>append content</div>')->find('div')->htmls();
+print_r($data->all());
+```
 
 
 ### getElements
@@ -865,8 +903,24 @@ Gets the html of all the elements
 
 * Visibility: **public**
 
+##### Examples
 
-
+```php
+//Get all the img child nodes under the class for two elements
+$data = $ql->find('.two')->children('img')->attrs('alt');
+print_r($data->all());
+//Get the class for all child nodes under the two elements
+$data = $ql->find('.two')->children()->map(function ($item){
+    //Use is to determine the node type
+    if($item->is('a')){
+        return $item->text();
+    }elseif($item->is('img'))
+    {
+        return $item->alt;
+    }
+});
+print_r($data->all());
+```
 
 ### ancestors
 
