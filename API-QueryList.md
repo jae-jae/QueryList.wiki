@@ -9,7 +9,14 @@ Class QueryList
 * Class name: QueryList
 * Namespace: QL
 
+Most of the methods in the QueryList can support both static and dynamic calls:
+```php
+QueryList::html($html)->rules($rules)->range($range)->query();
 
+QueryList::rules($rules)->html($html)->range($range)->query();
+
+QueryList::range($range)->rules($rules)->html($html)->query();
+```
 
 
 Methods
@@ -40,7 +47,12 @@ Get the QueryList instance
 * Visibility: **public**
 * This method is **static**.
 
-
+##### Examples
+```php
+$ql = QueryList::getInstance();
+$data = $ql->get('http://www.baidu.com/s?wd=QueryList')->find('h3 a')->texts();
+print_r($data->all());
+```
 
 
 ### config
@@ -54,7 +66,10 @@ Get the Config instance
 * Visibility: **public**
 * This method is **static**.
 
-
+##### Examples
+```php
+QueryList::config()->use(My\MyPlugin::class,$arg1,$arg2,$arg3);
+```
 
 
 ### destruct
@@ -68,8 +83,6 @@ Destruction of resources
 * Visibility: **public**
 
 
-
-
 ### bind
 
     \QL\QueryList QL\QueryList::bind(string $name, \Closure $provide)
@@ -80,6 +93,80 @@ Bind a custom method to the QueryList object
 
 * Visibility: **public**
 
+##### Examples
+
+-  Example-1
+
+```php
+$ql = QueryList::getInstance();
+
+//Register a myHttp method into the QueryList object
+$ql->bind('myHttp',function ($url){
+    $html = file_get_contents($url);
+    $this->setHtml($html);
+    return $this;
+});
+
+//And then can be registered by the name of the call
+$data = $ql->myHttp('https://toutiao.io')->find('h3 a')->texts();
+print_r($data->all());
+
+//Or so use
+$data = $ql->rules([
+    'title' => ['h3 a','text'],
+    'link' => ['h3 a','href']
+])->myHttp('https://toutiao.io')->query()->getData();
+print_r($data->all());
+
+```
+
+-  Example-2
+
+```php
+//Extend a picture download function
+//param：$path Save the image locally for the image
+$ql = QueryList::bind('downloadImage',function ($path){
+    $data = $this->getData()->map(function ($item) use($path){
+        //Get the picture
+        $img = file_get_contents($item['image']);
+        $localPath = $path.'/'.md5($img).'.jpg';
+        //Save the image to the local path
+        file_put_contents($localPath,$img);
+        //Add a custom local path field to the data array
+        $item['local_path'] = $localPath;
+        return $item;
+    });
+    //Update the data property
+    $this->setData($data);
+    return $this;
+});
+
+$data = $ql->get('http://desk.zol.com.cn')->rules([
+    'image' => ['#newPicList img','src']
+])->query()->downloadImage('img')->getData();
+print_r($data->all());
+```
+
+-  Example-3
+
+```php
+QueryList::bind('myHttp',function(){
+    return new MyHttp($this);
+})
+```
+
+-  Example-4
+
+```php
+$ql = QueryList::bind('myHttp',function(){
+    return new MyHttp($this);
+});
+$ql->bind('other',function(){
+    //Use the previous bind
+    $this->myHttp();
+    return $this;
+})
+```
 
 ##### Arguments
 * $name **string** - &lt;p&gt;Invoking the name&lt;/p&gt;
