@@ -668,3 +668,18 @@ Install the plugin.
 * $plugins **string|array**  Plug-in class name, or it can be an array of plug-in class names
 * …$opt **mixed** Multiple parameters that come with the plug-in.
 
+##### Examples
+```php
+$ql = QueryList::getInstance();
+$ql->use(My\MyPlugin::class);
+//或者，带安装参数
+$ql->use(My\MyPlugin::class,$arg1,$arg2,$arg3);
+```
+```php
+$ql = QueryList::getInstance();
+$ql->use([
+ My\MyPlugin::class,
+ My\MyPlugin2::class,
+ Other\OtherPlugin::class
+]);
+```
