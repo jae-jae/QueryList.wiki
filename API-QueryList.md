@@ -672,7 +672,7 @@ Install the plugin.
 ```php
 $ql = QueryList::getInstance();
 $ql->use(My\MyPlugin::class);
-//或者，带安装参数
+//Or, with installation parameters
 $ql->use(My\MyPlugin::class,$arg1,$arg2,$arg3);
 ```
 ```php
