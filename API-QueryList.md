@@ -93,6 +93,13 @@ Bind a custom method to the QueryList object
 
 * Visibility: **public**
 
+
+
+##### Arguments
+* $name **string** -Invoking the name
+* $provide **Closure** -Called method
+
+
 ##### Examples
 
 -  Example-1
@@ -168,11 +175,6 @@ $ql->bind('other',function(){
 })
 ```
 
-##### Arguments
-* $name **string** - &lt;p&gt;Invoking the name&lt;/p&gt;
-* $provide **Closure** - &lt;p&gt;Called method&lt;/p&gt;
-
-
 
 ### getHtml
 
@@ -184,7 +186,20 @@ $ql->bind('other',function(){
 
 * Visibility: **public**
 
+##### Examples
+```php
+$html = <<<STR
+<div class="two">
+        <a href="http://querylist.cc">QueryList官网</a>
+        <img src="http://querylist.com/1.jpg" alt="这是图片">
+        <img src="http://querylist.com/2.jpg" alt="这是图片2">
+    </div>       
+STR;
 
+$ql = QueryList::html($html);
+$html = $ql->getHtml();
+echo $html;
+```
 
 
 ### setHtml
@@ -202,6 +217,13 @@ $ql->bind('other',function(){
 * $html **mixed**
 * $charset **null**
 
+##### Examples
+```php
+$ql = QueryList::setHtml($html);
+$ql = QueryList::setHtml($html,'UTF-8');
+```
+
+
 ### html
 
      QL\QueryList::html($html, null $charset)
@@ -217,6 +239,11 @@ Set html,see `setHtml()`.
 * $html **mixed**
 * $charset **null**
 
+##### Examples
+```php
+$ql = QueryList::html($html);
+$ql = QueryList::html($html,'UTF-8');
+```
 
 ### find
 
@@ -232,6 +259,18 @@ Searches for all elements that match the specified expression.
 ##### Arguments
 * $selector **mixed** - A string containing a selector expression to match elements against.
 
+##### Examples
+```php
+$ql = QueryList::get('http://www.baidu.com/s?wd=QueryList');
+
+//Get the text of the a tag under all h3 tags
+$data = $ql->find('h3>a')->texts();
+print_r($data->all());
+
+//Get all the image addresses in the page
+$data = $ql->find('img')->attrs('src');
+print_r($data->all());
+```
 
 
 ### rules
@@ -254,7 +293,39 @@ $rules = [
 ##### Arguments
 * $rules **array**
 
+##### Examples
+```php
+$html=<<<STR
+<div class="content">
+    <div>
+        <a href="https://querylist.cc/1.html">这是链接一</a>
+        <span>这是文字一</span>
+    </div>
+    <div>
+        <a href="https://querylist.cc/2.html">这是链接二</a>
+        <span>这是文字二</span>
+    </div>
+    <div>
+        <a href="https://querylist.cc/1.html">这是链接三</a>
+        <span>这是<b>文字</b>三</span>
+    </div>
+</div>
+STR;
 
+//Crawl rules
+$rules = [
+    //Gets the href attribute of a tag
+    'link' => ['a','href'],
+    //Gets the text text of a tag
+    'link_text' => ['a','text'],
+    //Gets the html text of the span tag
+    'txt' => ['span','html']
+];
+
+$ql = QueryList::html($html)->rules($rules)->query();
+$data = $ql->getData();
+print_r($data->all());
+```
 
 ### range
 
@@ -270,7 +341,36 @@ Set the slice area for crawl list
 ##### Arguments
 * $selector **mixed**
 
+##### Examples
+```php
+$html =<<<STR
+<div id="main">
+    <ul>
+        <li>
+          <h1>这是标题1</h1>
+        </li>
+        <li>
+          <h1>这是标题2</h1>
+          <span>这是文字2<span>
+        </li> 
+    </ul>
+</div>
+STR;
 
+//Not recommended
+$data = QueryList::html($html)->rules([
+        'title' => array('#main>ul>li>h1','text'),
+        'content' => array('#main>ul>li>span','text')
+    ])->query()->getData();
+print_r($data->all());
+
+//Set the slice area
+$data = QueryList::html($html)->rules([
+        'list' => array('h1','text'),
+        'content' => array('span','text')
+    ])->range('#main>ul>li')->query()->getData();
+print_r($data->all());
+```
 
 ### removeHead
 
@@ -282,7 +382,16 @@ Remove HTML head,try to solve the garbled
 
 * Visibility: **public**
 
-
+##### Examples
+```php
+$html = file_get_contents('http://www.baidu.com/s?wd=QueryList');
+$ql = QueryList::rules([
+    'title'=>array('h3','text'),
+    'link'=>array('h3>a','href')
+]);
+$data = $ql->setHtml($html)->removeHead()->query()->getData();
+print_r($data);
+```
 
 
 ### query
@@ -299,7 +408,18 @@ Execute the query rule
 ##### Arguments
 * $callback **Closure|null**
 
-
+##### Examples
+```php
+$ql = QueryList::get('http://www.baidu.com/s?wd=QueryList')->rules([
+    'title'=>array('h3','text'),
+    'link'=>array('h3>a','href')
+]);
+$data = $ql->query(function($item){
+    $item['title'] = $item['title'].' - other string...';
+    return $item;
+})->getData();
+print_r($data->all());
+```
 
 
 
@@ -317,6 +437,28 @@ Get crawl results
 ##### Arguments
 * $callback **Closure|null**
 
+##### Examples
+```php
+$html =<<<STR
+    <div class="xx">
+        <img data-src="/path/to/1.jpg" alt="">
+    </div>
+    <div class="xx">
+        <img data-src="/path/to/2.jpg" alt="">
+    </div>
+    <div class="xx">
+        <img data-src="/path/to/3.jpg" alt="">
+    </div>
+STR;
+$baseUrl = 'http://xxxx.com';
+$data = QueryList::html($html)->rules(array(
+        'image' => array('.xx>img','data-src')
+    ))->query()->getData(function($item) use($baseUrl){
+        return $baseUrl.$item['image'];
+    });
+print_r($data->all());
+
+```
 
 
 ### setData
@@ -333,6 +475,15 @@ Get crawl results
 ##### Arguments
 * $data **Illuminate\Support\Collection**
 
+##### Examples
+```php
+$ql = QueryList::getInstance();
+$ql->setData(collect([
+    'txt' => 'Custom content'
+]));
+$data = $ql->getData();
+print_r($data->all());
+```
 
 ### encoding
 
@@ -344,7 +495,16 @@ Encoding of html to solve the problem of distortion.
 
 * Visibility: **public**
 
+##### Examples
+```php
+$data = QueryList::get('https://top.etao.com')->encoding('UTF-8')->find('a')->texts();
+print_r($data);
 
+$data = QueryList::rules([
+    'txt' => ['a','text']
+])->get('https://top.etao.com')->encoding('UTF-8','GB2312')->query()->getData();
+print_r($data);
+```
 
 
 ### get
@@ -362,6 +522,52 @@ Http get.see [GuzzleHttp](http://docs.guzzlephp.org/en/stable/request-options.ht
 * $args **array|string** url params
 * $otherArgs **array** GuzzleHttp options
 
+##### Examples
+```php
+$ql = QueryList::get('http://httpbin.org/get?param1=testvalue');
+echo $ql->getHtml();
+
+$ql->get('http://httpbin.org/get',[
+    'param1' => 'testvalue',
+    'params2' => 'somevalue'
+]);
+$ql->get('http://httpbin.org/get','param1=testvalue& params2=somevalue');
+echo $ql->getHtml();
+```
+```php
+$ql = QueryList::get('http://weibo.com',[],[
+    'headers' => [
+        //Fill in the cookie from the browser
+        'Cookie' => 'SINAGLOBAL=546064; wb_cmtLike_2112031=1; wvr=6;....'
+    ]
+]);
+//echo $ql->getHtml();
+echo $ql->find('title')->text();
+
+$cookieJar = new \GuzzleHttp\Cookie\CookieJar();
+$ql = QueryList::get('https://www.baidu.com/',[],[
+    'cookies' => $cookieJar
+]);
+```
+
+```php
+$ql->get('http://httpbin.org/get',[
+    'param1' => 'testvalue',
+    'params2' => 'somevalue'
+],[
+    'proxy' => 'http://222.141.11.17:8118',
+    //Set the timeout time in seconds
+    'timeout' => 30,
+    'headers' => [
+        'Referer' => 'https://querylist.cc/',
+        'User-Agent' => 'testing/1.0',
+        'Accept'     => 'application/json',
+        'X-Foo'      => ['Bar', 'Baz'],
+        'Cookie'    => 'abc=111;xxx=222'
+    ]
+]);
+echo $ql->getHtml();
+```
 
 ### post
 
@@ -378,6 +584,73 @@ Http post.see [GuzzleHttp](http://docs.guzzlephp.org/en/stable/request-options.h
 * $args **array** post data
 * $otherArgs **array** GuzzleHttp options
 
+##### Examples
+```php
+$ql->post('http://httpbin.org/post',[
+    'param1' => 'testvalue',
+    'params2' => 'somevalue'
+],[
+    'proxy' => 'http://222.141.11.17:8118',
+    'timeout' => 30,
+    'headers' => [
+        'Referer' => 'https://querylist.cc/',
+        'User-Agent' => 'testing/1.0',
+        'Accept'     => 'application/json',
+        'X-Foo'      => ['Bar', 'Baz'],
+        'Cookie'    => 'abc=111;xxx=222'
+    ]
+]);
+echo $ql->getHtml();
+```
+
+```php
+$ql = QueryList::post('http://xxxx.com/login',[
+    'username' => 'admin',
+    'password' => '123456'
+])->get('http://xxx.com/admin');
+$ql->get('http://xxx.com/admin/page');
+//echo $ql->getHtml();
+```
+
+Login to GitHub:
+
+```php
+$ql = QueryList::getInstance();
+//Set the cookie manually
+$jar = new \GuzzleHttp\Cookie\CookieJar();
+
+//Get the login form
+$form = $ql->get('https://github.com/login',[],[
+    'cookies' => $jar
+])->find('form');
+
+//Fill in the GitHub username and password
+$form->find('input[name=login]')->val('your github username or email');
+$form->find('input[name=password]')->val('your github password');
+
+//Serialize the form data
+$fromData = $form->serializeArray();
+$postData = [];
+foreach ($fromData as $item) {
+    $postData[$item['name']] = $item['value'];
+}
+
+//Submit the login form
+$actionUrl = 'https://github.com'.$form->attr('action');
+$ql->post($actionUrl,$postData,[
+    'cookies' => $jar
+]);
+
+//To determine whether the login is successful
+// echo $ql->getHtml();
+$userName = $ql->find('.header-nav-current-user>.css-truncate-target')->text();
+if($userName)
+{
+    echo 'Login Success! Welcome:'.$userName;
+}else{
+    echo 'Login failed!';
+}
+```
 
 
 
