@@ -1,5 +1,5 @@
 
-**Based on phpQuery，see**: [phpQuery Wiki](https://code.google.com/archive/p/phpquery/)
+**Based on phpQuery，see**: [phpQuery Wiki](https://code.google.com/archive/p/phpquery/) or [ jQuery Documentation ](http://learn.jquery.com/) 
 
 Table of Contents
 =================
