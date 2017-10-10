@@ -67,3 +67,18 @@ $ql->myHttp('https://github.com/');
 
 echo $ql->getHtml();
 ```
+
+## Demo
+
+Reading the existing plugin source allows you to get started quickly.
+
+see: [https://github.com/jae-jae/QueryList-AbsoluteUrl](https://github.com/jae-jae/QueryList-AbsoluteUrl)
+
+see: [https://github.com/jae-jae/QueryList-CurlMulti](https://github.com/jae-jae/QueryList-CurlMulti)
+
+## Sumit your plugin
+
+Submit your plugin to the community so that more people find your plugin.
+
+- [QueryList Community](https://github.com/jae-jae/QueryList-Community)
+- [Contributing Guide](https://github.com/jae-jae/QueryList-Community/blob/master/CONTRIBUTING.md)
