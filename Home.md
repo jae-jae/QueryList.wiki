@@ -5,4 +5,4 @@ API
 - [QL\Config](API-Config)
 - [QL\Dom\Elements](API-Elements)
 
-[PluginDevelopmentGuide](PluginDevelopmentGuide)
+[Plugin Development Guide](Plugin-Development-Guide)
