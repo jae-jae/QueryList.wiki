@@ -131,11 +131,46 @@ QueryList::config()->use(My\MyPlugin::class,$arg1,$arg2,$arg3);
 
     mixed QL\QueryList::destruct()
 
-Destruction of resources
+Destruction of resources.Free up phpQuery Document memory.
 
 
 
 * Visibility: **public**
+
+##### Example-1
+```php
+$html = file_get_contents('https://querylist.cc/');
+$ql = QueryList::html($html);
+$ql->destruct();
+// Exception
+$ql->find('a');
+// Need to re-set html
+$ql->html($html);
+// ok
+$ql->find('a');
+```
+##### Example-2
+```php
+// Collection of links to be crawled
+$urls = [
+    'https://querylist.cc/1.html',
+    'https://querylist.cc/2.html',
+    'https://querylist.cc/3.html',
+    //...
+];
+// Set crawl rules
+$ql = QueryList::rule([
+    'title' => ['h1','text'],
+    'link' => ['a','href']
+]);
+foreach($urls as $url){
+    // Each link will be applied to the above set a good crawl rules
+    $data = $ql->get($url)->query()->getData();
+    // Release the Document memory footprint
+    $ql->destruct();
+    // ...
+}
+```
 
 
 ### bind
