@@ -9,6 +9,7 @@ Table of Contents
          * [config](#config)
                * [Examples](#examples-1)
          * [destruct](#destruct)
+               * Examples
          * [bind](#bind)
                * [Arguments](#arguments)
                * [Examples](#examples-2)
