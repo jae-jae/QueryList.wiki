@@ -96,7 +96,7 @@ QueryList constructor.
 
     \QL\QueryList QL\QueryList::getInstance()
 
-Get the QueryList instance
+Get the QueryList  single instance
 
 
 
